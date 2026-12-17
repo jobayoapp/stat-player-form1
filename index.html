@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your STAT profile</title>
+<meta name="claude:search" content="A sign-up form for basketball players to give everything needed for their STAT recruiting profile: personal details, position and size, team and level, season stats, game box scores, video links and goals. Works in English and French. At the end the player copies the answers or sends them by WhatsApp or email. Black and white sports style, like a player intake or recruiting questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--el:#141414;--sel:#262626;--ink:#fff;--mute:#9e9e9e;--line:#2e2e2e;--bad:#ff5a5a;--r:6px;--d:'Barlow Condensed',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px}
+.top{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:52px;height:52px}
+.brand b{font:900 40px/1 var(--d);letter-spacing:.5px}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.lang button{background:none;color:var(--ink);border:0;font:800 17px var(--d);padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#000}
+h1{font:900 clamp(44px,9vw,76px)/.95 var(--d);text-transform:uppercase;margin:26px 0 12px}
+.lead{color:#d6d6d6;max-width:62ch;margin:0}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:14px 0;margin-top:18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.steps a{flex:none;text-decoration:none;font:800 16px var(--d);text-transform:uppercase;letter-spacing:.6px;padding:6px 12px;border-radius:var(--r);color:var(--mute)}
+.steps a:hover,.steps a:focus-visible{color:var(--ink);background:var(--el)}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+h2{font:900 38px/1 var(--d);text-transform:uppercase;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+h2 span{color:var(--mute);font-size:24px}
+.hint{color:var(--mute);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px 16px}
+.grid .wide{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label.f em{font-style:normal;color:var(--mute);font-weight:500}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--el);border:1.5px solid var(--line);border-radius:var(--r);padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bad input,.bad select,.bad textarea{border-color:var(--bad)}
+.bad .msg{display:block}
+.msg{display:none;color:var(--bad);font-size:13px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--el);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;padding:10px 0;cursor:pointer}
+.check input{width:24px;height:24px;min-height:0;flex:none;margin:1px 0 0;accent-color:#fff}
+.rows{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.row{background:var(--el);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row input,.row select,.row textarea{background:#000}
+.rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rowhead b{font:800 22px var(--d);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r);font:800 19px var(--d);text-transform:uppercase;letter-spacing:.8px;cursor:pointer;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--ink);color:#000}
+.btn.s{background:none;color:var(--ink)}
+.btn.x{border:0;background:none;color:var(--mute);min-height:44px;padding:0 8px;font-size:16px}
+.add{margin-bottom:8px}
+.guardian{margin-top:22px;padding:18px;border:1.5px solid var(--ink);border-radius:var(--r)}
+.guardian h3{font:900 26px var(--d);text-transform:uppercase;margin:0 0 4px}
+.send{padding-top:38px;padding-bottom:70px}
+.errors{color:var(--bad);font-weight:600;margin:12px 0 0}
+#out{display:none;margin-top:22px}
+#out.on{display:block}
+#out textarea{min-height:260px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--el)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.done{color:var(--ink);font-weight:600}
+.small{color:var(--mute);font-size:13px}
+.price{color:var(--mute);font-weight:500}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="STAT">
+
+<clipPath id="ball667688"><circle cx="512.00" cy="512.00" r="445.68"/></clipPath>
+<g clip-path="url(#ball667688)" fill="none" stroke="#FFFFFF" stroke-width="14.44">
+<line x1="30.72" y1="512.00" x2="993.28" y2="512.00"/>
+<line x1="512.00" y1="30.72" x2="512.00" y2="993.28"/>
+<circle cx="-402.43" cy="512.00" r="616.04"/>
+<circle cx="1426.43" cy="512.00" r="616.04"/>
+</g>
+<circle cx="512.00" cy="512.00" r="463.23" fill="none" stroke="#FFFFFF" stroke-width="36.10"/>
+<path fill="#FFFFFF" d="M304.5683199999999 403.1619657142857V390.37366857142854Q304.5683199999999 387.48598857142855 306.2184228571428 385.8358857142857Q307.8685257142857 384.18578285714284 310.75620571428567 384.18578285714284H375.1102171428571Q377.9978971428571 384.18578285714284 379.6479999999999 385.8358857142857Q381.2981028571428 387.48598857142855 381.2981028571428 390.37366857142854V399.4492342857143Q381.2981028571428 406.0496457142857 384.5983085714285 410.17490285714285Q387.8985142857142 414.30016 392.8488228571428 414.30016Q397.7991314285714 414.30016 401.0993371428571 410.5874285714286Q404.3995428571428 406.87469714285714 404.3995428571428 401.0993371428571Q404.3995428571428 394.08639999999997 397.7991314285714 387.2797257142857Q391.1987199999999 380.4730514285714 370.1599085714285 365.6221257142857Q349.5336228571428 351.1837257142857 336.12653714285705 339.22047999999995Q322.71945142857135 327.2572342857143 312.8188342857142 309.10610285714284Q302.9182171428571 290.9549714285714 302.9182171428571 267.44100571428567Q302.9182171428571 243.10198857142856 313.8501485714285 224.53833142857144Q324.78207999999995 205.9746742857143 344.78957714285707 195.66153142857144Q364.79707428571425 185.3483885714286 390.78619428571426 185.3483885714286Q417.18783999999994 185.3483885714286 437.19533714285706 195.66153142857144Q457.20283428571423 205.9746742857143 468.13476571428566 224.53833142857144Q479.06669714285704 243.10198857142856 479.06669714285704 267.44100571428567V276.5165714285714Q479.06669714285704 279.40425142857146 477.4165942857142 281.0543542857143Q475.7664914285714 282.7044571428571 472.87881142857134 282.7044571428571H408.93732571428563Q406.04964571428565 282.7044571428571 404.3995428571428 281.0543542857143Q402.74943999999994 279.40425142857146 402.74943999999994 276.5165714285714V265.79090285714284Q402.74943999999994 259.60301714285714 399.4492342857142 255.68402285714285Q396.1490285714285 251.76502857142856 390.78619428571426 251.76502857142856Q385.42335999999995 251.76502857142856 382.3294171428571 255.89028571428568Q379.2354742857142 260.0155428571428 379.2354742857142 267.02848Q379.2354742857142 275.27899428571425 385.8358857142856 282.91071999999997Q392.4362971428571 290.5424457142857 412.2375314285714 304.9808457142857Q438.6391771428571 324.3695542857143 452.0462628571428 336.3328Q465.4533485714285 348.2960457142857 473.0850742857142 363.3532342857143Q480.7167999999999 378.41042285714286 480.7167999999999 398.62418285714284Q480.7167999999999 436.16402285714287 456.3777828571428 458.44041142857145Q432.03876571428566 480.7168 392.4362971428571 480.7168Q366.03465142857135 480.7168 346.2334171428571 470.81618285714285Q326.4321828571428 460.9155657142857 315.50025142857135 443.38322285714287Q304.5683199999999 425.85087999999996 304.5683199999999 403.1619657142857Z M734.2826057142856 198.1366857142857V252.17755428571428Q734.2826057142856 255.06523428571427 732.6325028571428 256.71533714285715Q730.9824 258.36544 728.0947199999999 258.36544H679.4166857142857Q676.9415314285714 258.36544 676.9415314285714 260.84059428571425V474.5289142857143Q676.9415314285714 477.41659428571427 675.2914285714285 479.06669714285715Q673.6413257142857 480.7168 670.7536457142857 480.7168H605.5745828571428Q602.6869028571429 480.7168 601.0368 479.06669714285715Q599.3866971428571 477.41659428571427 599.3866971428571 474.5289142857143V260.84059428571425Q599.3866971428571 258.36544 596.9115428571429 258.36544H549.4710857142857Q546.5834057142856 258.36544 544.9333028571427 256.71533714285715Q543.2832 255.06523428571427 543.2832 252.17755428571428V198.1366857142857Q543.2832 195.24900571428572 544.9333028571427 193.59890285714286Q546.5834057142856 191.9488 549.4710857142857 191.9488H728.0947199999999Q730.9824 191.9488 732.6325028571428 193.59890285714286Q734.2826057142856 195.24900571428572 734.2826057142856 198.1366857142857Z M401.9243885714285 826.2758399999999 397.3866057142857 795.3364114285713Q397.3866057142857 794.5113599999999 396.56155428571424 793.6863085714285Q395.7365028571428 792.8612571428571 394.49892571428563 792.8612571428571H358.1966628571428Q356.95908571428566 792.8612571428571 356.1340342857143 793.6863085714285Q355.30898285714284 794.5113599999999 355.30898285714284 795.3364114285713L351.1837257142857 826.2758399999999Q350.77119999999996 832.0511999999999 344.5833142857142 832.0511999999999H279.8167771428571Q273.21636571428564 832.0511999999999 274.4539428571428 825.4507885714285L333.03259428571425 548.6460342857142Q334.2701714285714 543.2831999999999 340.0455314285714 543.2831999999999H415.1252114285714Q420.90057142857137 543.2831999999999 422.13814857142853 548.6460342857142L480.7167999999999 825.4507885714285V827.1008914285713Q480.7167999999999 832.0511999999999 474.94143999999994 832.0511999999999H408.5247999999999Q402.3369142857142 832.0511999999999 401.9243885714285 826.2758399999999ZM366.4471771428571 733.4575542857142H385.83588571428567Q388.72356571428566 733.4575542857142 387.8985142857142 730.9823999999999L376.76032 656.7277714285713Q376.34779428571426 655.0776685714285 375.5227428571428 655.0776685714285Q374.6976914285714 655.0776685714285 374.28516571428565 656.7277714285713L364.3845485714285 730.9823999999999Q364.3845485714285 733.4575542857142 366.4471771428571 733.4575542857142Z M734.2826057142856 549.4710857142857V603.5119542857142Q734.2826057142856 606.3996342857142 732.6325028571428 608.0497371428571Q730.9824 609.6998399999999 728.0947199999999 609.6998399999999H679.4166857142857Q676.9415314285714 609.6998399999999 676.9415314285714 612.1749942857142V825.8633142857142Q676.9415314285714 828.7509942857141 675.2914285714285 830.401097142857Q673.6413257142857 832.0511999999999 670.7536457142857 832.0511999999999H605.5745828571428Q602.6869028571429 832.0511999999999 601.0368 830.401097142857Q599.3866971428571 828.7509942857141 599.3866971428571 825.8633142857142V612.1749942857142Q599.3866971428571 609.6998399999999 596.9115428571429 609.6998399999999H549.4710857142857Q546.5834057142856 609.6998399999999 544.9333028571427 608.0497371428571Q543.2832 606.3996342857142 543.2832 603.5119542857142V549.4710857142857Q543.2832 546.5834057142856 544.9333028571427 544.9333028571427Q546.5834057142856 543.2831999999999 549.4710857142857 543.2831999999999H728.0947199999999Q730.9824 543.2831999999999 732.6325028571428 544.9333028571427Q734.2826057142856 546.5834057142856 734.2826057142856 549.4710857142857Z"/>
+</svg>
+<b>STAT</b></div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+  <h1 id="h1">Create your STAT profile</h1>
+  <p class="lead" id="lead">Tell us about your game. Fill in what you can: the more you add, the better your profile. Your answers stay on this phone until you send them, and you can come back later to finish.</p>
+  <nav class="steps" id="steps" aria-label="Sections"></nav>
+</header>
+<main class="wrap" id="form"></main>
+<div class="wrap send" id="send"></div>
+
+<script>
+{
+const T = (en, fr) => ({ en, fr });
+const LEVELS = [
+  ['US_HIGH_SCHOOL', 'High school (USA)', 'Lycée (USA)'], ['US_MIDDLE_SCHOOL', 'Middle school (USA)', 'Collège (USA)'],
+  ['US_AAU', 'AAU', 'AAU'], ['US_PREP', 'Prep school', 'Prep school'], ['US_JUCO', 'JUCO', 'JUCO'],
+  ['US_NAIA', 'NAIA', 'NAIA'], ['US_NCAA_D3', 'NCAA D3', 'NCAA D3'], ['US_NCAA_D2', 'NCAA D2', 'NCAA D2'],
+  ['US_NCAA_D1', 'NCAA D1', 'NCAA D1'], ['US_PRO', 'Pro (USA)', 'Pro (USA)'],
+  ['FR_U13', 'France U13', 'U13'], ['FR_U15', 'France U15', 'U15'], ['FR_U17', 'France U17', 'U17'],
+  ['FR_U18', 'France U18', 'U18'], ['FR_U21_ESPOIRS', 'France Espoirs (U21)', 'Espoirs (U21)'],
+  ['FR_NM1_NM3', 'France NM1–NM3', 'NM1–NM3'], ['FR_PRO', 'Pro (France)', 'Pro (France)'],
+  ['OTHER_PRO', 'Pro (another country)', 'Pro (autre pays)'], ['CLUB', 'Club / academy', 'Club / académie'],
+  ['UNAFFILIATED', 'No team right now', 'Sans club pour le moment'],
+];
+const POS = [['PG', 'Point guard (1)', 'Meneur (1)'], ['SG', 'Shooting guard (2)', 'Arrière (2)'], ['SF', 'Small forward (3)', 'Ailier (3)'], ['PF', 'Power forward (4)', 'Ailier fort (4)'], ['C', 'Center (5)', 'Pivot (5)']];
+const YN = [['yes', 'Yes', 'Oui'], ['no', 'No', 'Non'], ['maybe', 'Not sure', 'Je ne sais pas']];
+
+// Each section: fields (k key, l label, t type, req, o options, p placeholder, w wide)
+const SECTIONS = [
+  { id: 'player', n: 1, l: T('You', 'Toi'), h: T('Who you are and how to reach you.', 'Qui tu es et comment te joindre.'), f: [
+    { k: 'first', l: T('First name', 'Prénom'), req: 1, ac: 'given-name' },
+    { k: 'last', l: T('Last name', 'Nom'), req: 1, ac: 'family-name' },
+    { k: 'nick', l: T('Nickname on court', 'Surnom') },
+    { k: 'dob', l: T('Date of birth', 'Date de naissance'), t: 'date', req: 1 },
+    { k: 'gender', l: T('Team', 'Catégorie'), t: 'select', o: [['men', "Men's / boys'", 'Masculin'], ['women', "Women's / girls'", 'Féminin']] },
+    { k: 'country', l: T('Country you live in', 'Pays de résidence'), req: 1, ac: 'country-name' },
+    { k: 'city', l: T('City', 'Ville'), ac: 'address-level2' },
+    { k: 'nationality', l: T('Nationality (all passports)', 'Nationalité(s) (tous tes passeports)'), p: T('e.g. French, Cameroonian', 'ex. française, camerounaise') },
+    { k: 'languages', l: T('Languages you speak', 'Langues parlées'), p: T('e.g. English, French', 'ex. français, anglais') },
+    { k: 'email', l: T('Email', 'E-mail'), t: 'email', ac: 'email', grp: 'contact' },
+    { k: 'phone', l: T('Phone / WhatsApp', 'Téléphone / WhatsApp'), t: 'tel', ac: 'tel', grp: 'contact' },
+    { k: 'instagram', l: T('Instagram', 'Instagram'), p: T('@yourname', '@tonpseudo') },
+    { k: 'tiktok', l: T('TikTok', 'TikTok'), p: T('@yourname', '@tonpseudo') },
+    { k: 'youtube', l: T('YouTube or Hudl page', 'Page YouTube ou Hudl'), t: 'url', p: T('https://…', 'https://…') },
+    { k: 'photo', l: T('Link to a photo of you (headshot)', 'Lien vers une photo de toi (portrait)'), t: 'url', p: T('Google Drive, Dropbox, Instagram post…', 'Google Drive, Dropbox, post Instagram…'), w: 1 },
+  ] },
+  { id: 'game', n: 2, l: T('Your game', 'Ton jeu'), h: T('Position, size and the team you play for.', 'Poste, gabarit et ton équipe.'), f: [
+    { k: 'pos', l: T('Main position', 'Poste principal'), t: 'select', o: POS, req: 1 },
+    { k: 'pos2', l: T('Second position', 'Poste secondaire'), t: 'select', o: POS },
+    { k: 'height', l: T('Height', 'Taille'), p: T("e.g. 1.93 m or 6'4\"", "ex. 1,93 m"), req: 1 },
+    { k: 'weight', l: T('Weight', 'Poids'), p: T('e.g. 88 kg or 195 lb', 'ex. 88 kg') },
+    { k: 'wingspan', l: T('Wingspan', 'Envergure'), p: T('e.g. 2.01 m', 'ex. 2,01 m') },
+    { k: 'reach', l: T('Standing reach', 'Allonge debout'), p: T('e.g. 2.55 m', 'ex. 2,55 m') },
+    { k: 'vertical', l: T('Vertical jump', 'Détente verticale'), p: T('e.g. 80 cm or 32 in', 'ex. 80 cm') },
+    { k: 'hand', l: T('Strong hand', 'Main forte'), t: 'select', o: [['right', 'Right', 'Droite'], ['left', 'Left', 'Gauche'], ['both', 'Both', 'Les deux']] },
+    { k: 'jersey', l: T('Jersey number', 'Numéro de maillot') },
+    { k: 'team', l: T('Current team / school', 'Équipe / école actuelle'), req: 1 },
+    { k: 'level', l: T('Level', 'Niveau'), t: 'select', o: LEVELS, req: 1 },
+    { k: 'league', l: T('League or conference', 'Championnat ou conférence'), p: T('e.g. Frontier Conference, NM2 Poule B', 'ex. NM2 Poule B') },
+    { k: 'club', l: T('Club / AAU / summer team', 'Club / AAU / équipe d’été') },
+    { k: 'coach', l: T('Head coach name', 'Nom de l’entraîneur') },
+    { k: 'coachContact', l: T('Coach email or phone', 'E-mail ou téléphone du coach') },
+    { k: 'grad', l: T('Graduation year', 'Année de fin d’études'), t: 'number', p: T('e.g. 2027', 'ex. 2027') },
+    { k: 'years', l: T('Years playing basketball', 'Années de basket'), t: 'number' },
+    { k: 'strengths', l: T('Your strengths (pick any)', 'Tes points forts (choisis-en plusieurs)'), t: 'chips', w: 1, o: [
+      ['shooting', 'Shooting', 'Tir'], ['finishing', 'Finishing', 'Finition'], ['handles', 'Ball handling', 'Dribble'],
+      ['playmaking', 'Playmaking', 'Création'], ['defense', 'Defense', 'Défense'], ['rebounding', 'Rebounding', 'Rebond'],
+      ['post', 'Post play', 'Jeu au poste'], ['athleticism', 'Athleticism', 'Athlétisme'], ['iq', 'Basketball IQ', 'QI basket'],
+      ['leadership', 'Leadership', 'Leadership'], ['3andd', '3 and D', '3 and D'], ['rim', 'Rim protection', 'Protection du cercle']] },
+  ] },
+  { id: 'recruit', n: 3, l: T('Recruiting', 'Recrutement'), h: T('What you are looking for and your school record.', 'Ce que tu recherches et ton parcours scolaire.'), f: [
+    { k: 'open', l: T('Open to recruiting?', 'Ouvert au recrutement ?'), t: 'select', o: YN },
+    { k: 'want', l: T('Looking for', 'Je recherche'), t: 'chips', w: 1, o: [
+      ['us_college', 'College in the USA', 'Université aux USA'], ['prep', 'Prep school / JUCO', 'Prep school / JUCO'],
+      ['pro_eu', 'Pro team in Europe', 'Club pro en Europe'], ['pro_other', 'Pro team elsewhere', 'Club pro ailleurs'],
+      ['club', 'A club in my area', 'Un club près de chez moi'], ['camps', 'Camps and showcases', 'Camps et showcases']] },
+    { k: 'where', l: T('Countries you would move to', 'Pays où tu pourrais aller'), p: T('e.g. USA, Spain, anywhere', 'ex. USA, Espagne, partout') },
+    { k: 'from', l: T('Available from', 'Disponible à partir de'), t: 'month' },
+    { k: 'passport', l: T('Valid passport?', 'Passeport valide ?'), t: 'select', o: YN },
+    { k: 'gpa', l: T('GPA or average grade', 'Moyenne générale'), p: T('e.g. 3.4 / 4 or 14 / 20', 'ex. 14 / 20 ou 3,4 / 4') },
+    { k: 'tests', l: T('Test scores (SAT, ACT, TOEFL, Duolingo…)', 'Scores de tests (SAT, ACT, TOEFL, Duolingo…)') },
+    { k: 'study', l: T('What you want to study', 'Ce que tu veux étudier') },
+    { k: 'ncaa', l: T('NCAA Eligibility Center ID', 'Identifiant NCAA Eligibility Center'), p: T('If you have one', 'Si tu en as un') },
+  ] },
+];
+
+// Lists the player can add to
+const LISTS = [
+  { id: 'seasons', n: 4, l: T('Season stats', 'Stats de saison'), one: T('Season', 'Saison'),
+    h: T('Your averages, one line per season. Leave blank what you don’t know.', 'Tes moyennes, une ligne par saison. Laisse vide ce que tu ne sais pas.'),
+    add: T('Add a season', 'Ajouter une saison'), f: [
+      { k: 'season', l: T('Season', 'Saison'), p: T('e.g. 2025-26', 'ex. 2025-26') }, { k: 'team', l: T('Team', 'Équipe') },
+      { k: 'level', l: T('Level', 'Niveau'), t: 'select', o: LEVELS },
+      ...['GP', 'MPG', 'PPG', 'RPG', 'APG', 'SPG', 'BPG', 'FG%', '3P%', 'FT%'].map((s) => ({ k: s, l: T(s, s.replace('GP', 'MJ').replace('MPG', 'MIN').replace('PPG', 'PTS').replace('RPG', 'REB').replace('APG', 'PD').replace('SPG', 'INT').replace('BPG', 'CTR').replace('FG%', 'TIRS %').replace('3P%', '3 PTS %').replace('FT%', 'LF %')), t: 'num', s: 1 })),
+      { k: 'source', l: T('Where these stats come from', 'Source des stats'), t: 'select', o: [['official', 'Official (league, school, FFBB)', 'Officielles (ligue, école, FFBB)'], ['coach', 'From my coach', 'De mon coach'], ['self', 'Counted myself', 'Comptées par moi']] },
+      { k: 'link', l: T('Link to the stats page', 'Lien vers la page des stats'), t: 'url', p: T('https://…', 'https://…') },
+    ] },
+  { id: 'games', n: 5, l: T('Games', 'Matchs'), one: T('Game', 'Match'),
+    h: T('Your best or most recent games, with the box score and the film if you have it.', 'Tes meilleurs matchs ou les plus récents, avec la feuille de stats et la vidéo si tu l’as.'),
+    add: T('Add a game', 'Ajouter un match'), f: [
+      { k: 'date', l: T('Date', 'Date'), t: 'date' }, { k: 'opp', l: T('Opponent', 'Adversaire') },
+      { k: 'comp', l: T('Competition', 'Compétition'), p: T('e.g. league, playoffs, tournament', 'ex. championnat, playoffs, tournoi') },
+      { k: 'where', l: T('Home or away', 'Domicile ou extérieur'), t: 'select', o: [['home', 'Home', 'Domicile'], ['away', 'Away', 'Extérieur'], ['neutral', 'Neutral', 'Terrain neutre']] },
+      { k: 'score', l: T('Final score', 'Score final'), p: T('e.g. W 78-71', 'ex. V 78-71') },
+      ...[['MIN', 'MIN'], ['PTS', 'PTS'], ['REB', 'REB'], ['AST', 'PD'], ['STL', 'INT'], ['BLK', 'CTR'], ['TO', 'BP']].map(([e, f]) => ({ k: e, l: T(e, f), t: 'num', s: 1 })),
+      ...[['FG', 'Field goals made / tried', 'Tirs réussis / tentés'], ['3P', 'Threes made / tried', '3 pts réussis / tentés'], ['FT', 'Free throws made / tried', 'LF réussis / tentés']].map(([k, e, f]) => ({ k, l: T(e, f), p: T('e.g. 7/12', 'ex. 7/12') })),
+      { k: 'film', l: T('Link to the game film', 'Lien vers la vidéo du match'), t: 'url', p: T('YouTube, Hudl, Drive…', 'YouTube, Hudl, Drive…'), w: 1 },
+      { k: 'jersey', l: T('Your jersey number and color in this game', 'Ton numéro et ta couleur de maillot dans ce match'), p: T('e.g. #23, white', 'ex. n°23, blanc'), w: 1 },
+    ] },
+  { id: 'videos', n: 6, l: T('Videos', 'Vidéos'), one: T('Video', 'Vidéo'),
+    h: T('Highlights, workouts, full games. Paste a link (YouTube, Hudl, Instagram, Google Drive, Dropbox, WeTransfer). Big files: put them in Google Drive or WeTransfer and paste the link.', 'Highlights, entraînements, matchs entiers. Colle un lien (YouTube, Hudl, Instagram, Google Drive, Dropbox, WeTransfer). Gros fichiers : mets-les dans Google Drive ou WeTransfer et colle le lien.'),
+    add: T('Add a video', 'Ajouter une vidéo'), f: [
+      { k: 'kind', l: T('Type', 'Type'), t: 'select', o: [['highlight', 'Highlights', 'Highlights'], ['game', 'Full game', 'Match entier'], ['workout', 'Workout', 'Entraînement'], ['shooting', 'Shooting', 'Tirs'], ['interview', 'Interview', 'Interview'], ['other', 'Other', 'Autre']] },
+      { k: 'title', l: T('Title', 'Titre'), p: T('e.g. Senior season highlights', 'ex. Highlights saison 2025') },
+      { k: 'link', l: T('Link', 'Lien'), t: 'url', p: T('https://…', 'https://…'), w: 1 },
+      { k: 'date', l: T('When it was filmed', 'Date de tournage'), t: 'month' },
+      { k: 'who', l: T('How to find you in it', 'Comment te repérer'), p: T('e.g. #23 white, or “I’m the only player”', 'ex. n°23 blanc, ou « je suis seul »') },
+    ] },
+];
+
+const MORE = { id: 'more', n: 7, l: T('More', 'Plus'), h: T('The extras that make a profile stand out, and what you want from STAT.', 'Les petits plus qui font la différence, et ce que tu attends de STAT.'), f: [
+  { k: 'awards', l: T('Awards and honors', 'Récompenses et distinctions'), t: 'area', p: T('e.g. All-Conference 2025, MVP of the U18 tournament', 'ex. MVP du tournoi U18, sélection régionale'), w: 1 },
+  { k: 'bio', l: T('About you, in a few lines', 'Présente-toi en quelques lignes'), t: 'area', p: T('Your story, your game, what drives you. This goes on your profile.', 'Ton histoire, ton jeu, ce qui te motive. Ça ira sur ton profil.'), w: 1 },
+  { k: 'goals', l: T('Your goals', 'Tes objectifs'), t: 'area', w: 1 },
+  { k: 'refs', l: T('References (coaches or trainers who can talk about you)', 'Références (coachs ou préparateurs qui peuvent parler de toi)'), t: 'area', p: T('Name, role, email or phone', 'Nom, rôle, e-mail ou téléphone'), w: 1 },
+  { k: 'services', l: T('What do you want from STAT?', 'Qu’attends-tu de STAT ?'), t: 'chips', w: 1, o: [
+    ['create', 'Create my profile for me', 'Créez mon profil pour moi'], ['self', 'I’ll finish it and upload myself', 'Je le termine et j’ajoute mes vidéos moi-même'],
+    ['highlight', 'A highlight video made from my games', 'Une vidéo highlight faite à partir de mes matchs'],
+    ['mixtape', 'Made-baskets mixtape (+15 € / $15)', 'Mixtape des paniers réussis (+15 € / 15 $)'], ['stats', 'Help entering my stats', 'De l’aide pour saisir mes stats']] },
+  { k: 'heard', l: T('How did you hear about STAT?', 'Comment as-tu connu STAT ?') },
+  { k: 'note', l: T('Anything else?', 'Autre chose ?'), t: 'area', w: 1 },
+] };
+
+const GUARD = [
+  { k: 'gName', l: T('Parent or guardian name', 'Nom du parent ou tuteur'), req: 1 },
+  { k: 'gRel', l: T('Relationship', 'Lien'), p: T('e.g. mother', 'ex. mère') },
+  { k: 'gEmail', l: T('Their email', 'Son e-mail'), t: 'email', grp: 'gcontact' },
+  { k: 'gPhone', l: T('Their phone', 'Son téléphone'), t: 'tel', grp: 'gcontact' },
+];
+
+const CONSENT = [
+  { k: 'cTrue', l: T('The information I gave is true to the best of my knowledge.', 'Les informations données sont exactes à ma connaissance.') },
+  { k: 'cVideo', l: T('I own the videos and photos I linked, or I have permission to share them.', 'Les vidéos et photos partagées sont à moi, ou j’ai l’autorisation de les partager.') },
+  { k: 'cUse', l: T('STAT may use these answers, photos and videos to build my profile. Nothing is public until I approve my profile.', 'STAT peut utiliser ces réponses, photos et vidéos pour créer mon profil. Rien n’est public avant que j’approuve mon profil.') },
+];
+const GCONSENT = { k: 'cGuard', l: T('I am the parent or guardian and I agree to this.', 'Je suis le parent ou tuteur et je suis d’accord.') };
+
+const UI = {
+  h1: T('Create your STAT profile', 'Crée ton profil STAT'),
+  lead: T('Tell us about your game. Fill in what you can: the more you add, the better your profile. Your answers stay on this phone until you send them, and you can come back later to finish.',
+    'Parle-nous de ton jeu. Remplis ce que tu peux : plus tu en mets, meilleur sera ton profil. Tes réponses restent sur ce téléphone jusqu’à ce que tu les envoies, et tu peux revenir plus tard pour finir.'),
+  req: T('Required', 'Obligatoire'), opt: T('optional', 'facultatif'), pick: T('Choose…', 'Choisir…'),
+  contact: T('Give an email or a phone number.', 'Donne un e-mail ou un numéro de téléphone.'),
+  minor: T('You are under 18', 'Tu as moins de 18 ans'),
+  minorH: T('A parent or guardian needs to give their details and agree.', 'Un parent ou tuteur doit donner ses coordonnées et donner son accord.'),
+  remove: T('Remove', 'Retirer'),
+  sendT: T('Send', 'Envoyer'), sendH: T('Check the boxes, then send your answers to the person who gave you this link.', 'Coche les cases, puis envoie tes réponses à la personne qui t’a donné ce lien.'),
+  prepare: T('Get my answers', 'Voir mes réponses'),
+  missing: T('Some answers are missing. They are marked in red.', 'Il manque des réponses. Elles sont en rouge.'),
+  copy: T('Copy', 'Copier'), copied: T('Copied. Paste it in a message to the person who gave you this link.', 'Copié. Colle-le dans un message à la personne qui t’a donné ce lien.'),
+  copyFail: T('Copying didn’t work here: select the text above and copy it.', 'La copie n’a pas marché : sélectionne le texte ci-dessus et copie-le.'),
+  wa: T('Send on WhatsApp', 'Envoyer sur WhatsApp'), mail: T('Send by email', 'Envoyer par e-mail'),
+  mailNote: T('If WhatsApp or email doesn’t open, use Copy and paste it in any message.', 'Si WhatsApp ou l’e-mail ne s’ouvre pas, utilise Copier et colle le texte dans un message.'),
+  clear: T('Start over', 'Recommencer'), clearSure: T('Tap again to erase everything', 'Touche encore pour tout effacer'),
+  saved: T('Saved on this phone', 'Enregistré sur ce téléphone'),
+  subject: T('My STAT profile', 'Mon profil STAT'),
+  sendTo: T('Who to send it to: the person or team who gave you this link.', 'À qui l’envoyer : la personne ou l’équipe qui t’a donné ce lien.'),
+};
+
+const KEY = 'stat-intake-v1';
+let S = { lang: (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en', v: {}, seasons: [{}], games: [{}], videos: [{}] };
+const L = (x) => (x ? x[S.lang] : '');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = (id) => document.getElementById(id);
+
+function age() {
+  const d = S.v.dob; if (!d) return null;
+  const [y, m, dd] = d.split('-').map(Number), now = new Date();
+  let a = now.getFullYear() - y; if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < dd)) a--;
+  return a;
+}
+
+function field(f, val, id, data) {
+  const lab = `${esc(L(f.l))}${f.req ? '' : ` <em>· ${esc(L(UI.opt))}</em>`}`;
+  const ph = f.p ? ` placeholder="${esc(L(f.p))}"` : '';
+  const at = `id="${id}" ${data} ${f.ac ? `autocomplete="${f.ac}"` : ''}`;
+  let ctl;
+  if (f.t === 'select') ctl = `<select ${at}><option value="">${esc(L(UI.pick))}</option>${f.o.map(([v, e, fr]) => `<option value="${v}"${val === v ? ' selected' : ''}>${esc(S.lang === 'fr' ? fr : e)}</option>`).join('')}</select>`;
+  else if (f.t === 'area') ctl = `<textarea ${at}${ph}>${esc(val)}</textarea>`;
+  else if (f.t === 'chips') {
+    const on = Array.isArray(val) ? val : [];
+    return `<div class="f wide" role="group" aria-label="${esc(L(f.l))}"><label class="f" style="margin-bottom:8px">${lab}</label><div class="chips">${f.o.map(([v, e, fr]) => `<button type="button" data-chip="${f.k}" data-v="${v}" aria-pressed="${on.includes(v)}">${esc(S.lang === 'fr' ? fr : e)}</button>`).join('')}</div></div>`;
+  } else {
+    const type = f.t === 'num' ? 'text" inputmode="decimal' : f.t || 'text';
+    ctl = `<input type="${type}" ${at}${ph} value="${esc(val)}">`;
+  }
+  const msg = f.grp ? L(f.grp === 'contact' || f.grp === 'gcontact' ? UI.contact : UI.req) : L(UI.req);
+  return `<label class="f${f.w ? ' wide' : ''}" id="w-${id}">${lab}${ctl}<span class="msg">${esc(msg)}</span></label>`;
+}
+
+function render() {
+  document.documentElement.lang = S.lang;
+  $('lang-en').setAttribute('aria-pressed', S.lang === 'en'); $('lang-fr').setAttribute('aria-pressed', S.lang === 'fr');
+  $('h1').textContent = L(UI.h1); $('lead').textContent = L(UI.lead); document.title = L(UI.h1);
+  const all = [...SECTIONS, ...LISTS, MORE];
+  $('steps').innerHTML = [...all, { id: 'sendbox', l: UI.sendT }].map((s) => `<a href="#${s.id}">${esc(L(s.l))}</a>`).join('');
+  const sec = (s, inner) => `<section id="${s.id}"><h2><span>${s.n}</span>${esc(L(s.l))}</h2><p class="hint">${esc(L(s.h))}</p>${inner}</section>`;
+  const fields = (fs) => `<div class="grid">${fs.map((f) => field(f, S.v[f.k], 'v-' + f.k, `data-k="${f.k}"`)).join('')}</div>`;
+  let html = SECTIONS.map((s) => sec(s, fields(s.f) + (s.id === 'player' ? '<div id="guard"></div>' : ''))).join('');
+  html += LISTS.map((g) => sec(g, `<div class="rows">${S[g.id].map((r, i) => `<div class="row"><div class="rowhead"><b>${esc(L(g.one))} ${i + 1}</b>${S[g.id].length > 1 ? `<button type="button" class="btn x" data-del="${g.id}" data-i="${i}">${esc(L(UI.remove))}</button>` : ''}</div><div class="grid">${g.f.map((f) => field(f, r[f.k], `${g.id}-${i}-${f.k}`, `data-list="${g.id}" data-i="${i}" data-k="${f.k}"`)).join('')}</div></div>`).join('')}</div><button type="button" class="btn s add" data-add="${g.id}">+ ${esc(L(g.add))}</button>`)).join('');
+  html += sec(MORE, fields(MORE.f));
+  $('form').innerHTML = html;
+  $('send').innerHTML = `<section id="sendbox" style="border:0;padding-top:0"><h2><span>8</span>${esc(L(UI.sendT))}</h2><p class="hint">${esc(L(UI.sendH))}</p>
+    ${CONSENT.map((c) => check(c)).join('')}<div id="gconsent"></div>
+    <div class="acts"><button type="button" class="btn p" id="prepare">${esc(L(UI.prepare))}</button><button type="button" class="btn x" id="clear">${esc(L(UI.clear))}</button></div>
+    <p class="errors" id="errors" role="alert"></p>
+    <div id="out"><textarea id="outText" readonly aria-label="${esc(L(UI.prepare))}"></textarea>
+      <div class="acts"><button type="button" class="btn p" id="copy">${esc(L(UI.copy))}</button><a class="btn s" id="wa" href="#" target="_blank" rel="noopener">${esc(L(UI.wa))}</a><a class="btn s" id="mail" href="#">${esc(L(UI.mail))}</a></div>
+      <p class="done" id="copyMsg" role="status"></p><p class="small">${esc(L(UI.sendTo))} ${esc(L(UI.mailNote))}</p></div>
+    <p class="small" id="savedNote"></p></section>`;
+  guard();
+}
+function check(c) { return `<label class="check" id="w-v-${c.k}"><input type="checkbox" id="v-${c.k}" data-k="${c.k}"${S.v[c.k] ? ' checked' : ''}><span>${esc(L(c.l))}<span class="msg">${esc(L(UI.req))}</span></span></label>`; }
+function guard() {
+  const a = age(), minor = a !== null && a < 18;
+  $('guard').innerHTML = minor ? `<div class="guardian"><h3>${esc(L(UI.minor))}</h3><p class="hint">${esc(L(UI.minorH))}</p><div class="grid">${GUARD.map((f) => field(f, S.v[f.k], 'v-' + f.k, `data-k="${f.k}"`)).join('')}</div></div>` : '';
+  $('gconsent').innerHTML = minor ? check(GCONSENT) : '';
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+  const n = $('savedNote'); if (n) n.textContent = L(UI.saved);
+}
+
+document.addEventListener('input', (e) => {
+  const el = e.target, k = el.dataset?.k; if (!k) return;
+  const val = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.dataset.list) S[el.dataset.list][+el.dataset.i][k] = val; else S.v[k] = val;
+  el.closest('.bad')?.classList.remove('bad');
+  if (k === 'dob') guard();
+  save();
+});
+document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+
+let sure = false;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'lang-en' || b.id === 'lang-fr') { S.lang = b.id.slice(5); save(); render(); return; }
+  if (b.dataset.chip) {
+    const k = b.dataset.chip, v = b.dataset.v, cur = Array.isArray(S.v[k]) ? S.v[k] : [];
+    S.v[k] = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v];
+    b.setAttribute('aria-pressed', S.v[k].includes(v)); save(); return;
+  }
+  if (b.dataset.add) { S[b.dataset.add].push({}); save(); const y = scrollY; render(); scrollTo(0, y); const rows = document.querySelectorAll(`#${b.dataset.add} .row`); rows[rows.length - 1]?.querySelector('input,select')?.focus(); return; }
+  if (b.dataset.del) { S[b.dataset.del].splice(+b.dataset.i, 1); save(); const y = scrollY; render(); scrollTo(0, y); return; }
+  if (b.id === 'prepare') return prepare();
+  if (b.id === 'copy') return copy();
+  if (b.id === 'clear') {
+    if (!sure) { sure = true; b.textContent = L(UI.clearSure); setTimeout(() => { sure = false; if (b.isConnected) b.textContent = L(UI.clear); }, 4000); return; }
+    S = { lang: S.lang, v: {}, seasons: [{}], games: [{}], videos: [{}] }; sure = false; save(); render(); scrollTo(0, 0);
+  }
+});
+
+function validate() {
+  document.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
+  const bad = [];
+  const need = (k) => { if (!S.v[k]) bad.push('w-v-' + k); };
+  [...SECTIONS.flatMap((s) => s.f)].filter((f) => f.req).forEach((f) => need(f.k));
+  if (!S.v.email && !S.v.phone) bad.push('w-v-email', 'w-v-phone');
+  CONSENT.forEach((c) => need(c.k));
+  const a = age();
+  if (a !== null && a < 18) { need('gName'); if (!S.v.gEmail && !S.v.gPhone) bad.push('w-v-gEmail', 'w-v-gPhone'); need('cGuard'); }
+  bad.forEach((id) => $(id)?.classList.add('bad'));
+  return bad;
+}
+
+function label(opts, v) { const o = opts.find((x) => x[0] === v); return o ? o[1] : v; }
+function line(f, v) {
+  if (v === undefined || v === '' || v === false || (Array.isArray(v) && !v.length)) return '';
+  let s = v;
+  if (f.t === 'select') s = label(f.o, v);
+  if (f.t === 'chips') s = v.map((x) => label(f.o, x)).join(', ');
+  if (v === true) return `✓ ${f.l.en}`;
+  return `${f.l.en}: ${s}`;
+}
+function text() {
+  const out = ['STAT PROFILE REQUEST', `Sent ${new Date().toLocaleString()}`, ''];
+  const block = (title, fs, obj) => { const ls = fs.map((f) => line(f, obj[f.k])).filter(Boolean); if (ls.length) out.push(`== ${title} ==`, ...ls, ''); };
+  SECTIONS.forEach((s) => block(s.l.en.toUpperCase(), s.f, S.v));
+  const a = age(); if (a !== null && a < 18) block('PARENT / GUARDIAN', [...GUARD, GCONSENT], S.v);
+  LISTS.forEach((g) => S[g.id].forEach((r, i) => block(`${g.one.en.toUpperCase()} ${i + 1}`, g.f, r)));
+  block('MORE', MORE.f, S.v);
+  block('AGREED', CONSENT, S.v);
+  const clean = (rows) => rows.filter((r) => Object.values(r).some((x) => x !== '' && x != null));
+  const data = { v: 1, lang: S.lang, player: S.v, seasons: clean(S.seasons), games: clean(S.games), videos: clean(S.videos) };
+  out.push('--- for import ---', JSON.stringify(data));
+  return out.join('\n');
+}
+
+function prepare() {
+  const bad = validate();
+  if (bad.length) { $('errors').textContent = L(UI.missing); $('out').classList.remove('on'); $(bad[0])?.scrollIntoView({ block: 'center' }); $(bad[0])?.querySelector('input,select,textarea')?.focus({ preventScroll: true }); return; }
+  $('errors').textContent = '';
+  const t = text();
+  $('outText').value = t; $('out').classList.add('on'); $('copyMsg').textContent = '';
+  const short = t.split('\n--- for import ---')[0];
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t.length < 6000 ? t : short);
+  $('mail').href = `mailto:?subject=${encodeURIComponent(L(UI.subject) + ' · ' + (S.v.first || '') + ' ' + (S.v.last || ''))}&body=${encodeURIComponent(t)}`;
+  $('out').scrollIntoView({ block: 'start' });
+}
+async function copy() {
+  const t = $('outText').value;
+  try { await navigator.clipboard.writeText(t); $('copyMsg').textContent = L(UI.copied); }
+  catch { $('outText').focus(); $('outText').select(); $('copyMsg').textContent = L(UI.copyFail); }
+}
+
+function start(data) {
+  let saved = data && data.v ? data : null;
+  if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {} }
+  if (saved && saved.v) S = { ...S, ...saved };
+  ['seasons', 'games', 'videos'].forEach((k) => { if (!Array.isArray(S[k]) || !S[k].length) S[k] = [{}]; });
+  render();
+  window.claude?.hot?.snapshot?.(() => S);
+}
+const hot = window.claude?.hot;
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
